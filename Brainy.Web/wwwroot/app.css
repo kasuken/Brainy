@@ -9,6 +9,25 @@ a, .btn-link {
     color: #006bb7;
 }
 
+a.entity-detail-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: .18em;
+}
+
+a.entity-detail-link:hover,
+a.entity-detail-link:focus-visible {
+    color: var(--mud-palette-primary);
+    text-decoration-color: currentColor;
+}
+
+a.entity-detail-link:focus-visible {
+    outline: 2px solid var(--mud-palette-primary);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
 .btn-primary {
     color: #fff;
     background-color: #1b6ec2;

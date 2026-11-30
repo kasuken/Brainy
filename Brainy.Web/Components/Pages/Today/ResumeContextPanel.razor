@@ -43,7 +43,14 @@
                         }
                         @if (ctx.IsBlocked)
                         {
-                            <span class="rc-badge rc-badge--blocked">Blocked on @ctx.UnresolvedDependencyTitle</span>
+                            @if (ctx.UnresolvedDependencyId.HasValue)
+                            {
+                                <a class="entity-detail-link rc-badge rc-badge--blocked" href="@($"/projects/{ctx.ProjectId}?task={ctx.UnresolvedDependencyId.Value}")">Blocked on @ctx.UnresolvedDependencyTitle</a>
+                            }
+                            else
+                            {
+                                <span class="rc-badge rc-badge--blocked">Blocked on @ctx.UnresolvedDependencyTitle</span>
+                            }
                         }
                     </div>
                 }
@@ -52,7 +59,14 @@
                     <span class="rc-row-label">Next step</span>
                     @if (ctx.HasSubtasks && ctx.NextSubtaskTitle is not null)
                     {
-                        <span class="rc-row-value">@ctx.NextSubtaskTitle</span>
+                        @if (ctx.NextSubtaskId.HasValue)
+                        {
+                            <a class="entity-detail-link rc-row-value" href="@($"/projects/{ctx.ProjectId}?task={ctx.NextSubtaskId.Value}")">@ctx.NextSubtaskTitle</a>
+                        }
+                        else
+                        {
+                            <span class="rc-row-value">@ctx.NextSubtaskTitle</span>
+                        }
                     }
                     else if (ctx.HasWaitingSubtasks)
                     {
@@ -94,7 +108,14 @@
                 {
                     <div class="rc-row">
                         <span class="rc-row-label">Goal</span>
-                        <span class="rc-row-value">@ctx.GoalTitle</span>
+                        @if (ctx.GoalId.HasValue)
+                        {
+                            <a class="entity-detail-link rc-row-value" href="@($"/goals/{ctx.GoalId.Value}")">@ctx.GoalTitle</a>
+                        }
+                        else
+                        {
+                            <span class="rc-row-value">@ctx.GoalTitle</span>
+                        }
                         @if (ctx.GoalDueDate.HasValue)
                         {
                             <span class="rc-row-sub">Target @ctx.GoalDueDate.Value.ToString("MMM d")</span>

@@ -146,7 +146,7 @@
                                     {
                                         <div class="cal-deadline-item cal-deadline-item--overdue">
                                             <span class="cal-deadline-dot cal-dot--critical"></span>
-                                            <span class="cal-deadline-title">@t.Title</span>
+                                            <a class="entity-detail-link cal-deadline-title" href="@($"/projects/{t.ProjectId}?task={t.Id}")">@t.Title</a>
                                             <span class="cal-deadline-date">@t.DueDate!.Value.ToString("MMM d")</span>
                                         </div>
                                     }
@@ -163,7 +163,7 @@
                                     {
                                         <div class="cal-deadline-item">
                                             <span class="cal-deadline-dot @DotClass(t.Priority)"></span>
-                                            <span class="cal-deadline-title">@t.Title</span>
+                                            <a class="entity-detail-link cal-deadline-title" href="@($"/projects/{t.ProjectId}?task={t.Id}")">@t.Title</a>
                                             <span class="cal-deadline-date">Today</span>
                                         </div>
                                     }
@@ -176,7 +176,7 @@
                                     {
                                         <div class="cal-deadline-item">
                                             <span class="cal-deadline-dot @DotClass(t.Priority)"></span>
-                                            <span class="cal-deadline-title">@t.Title</span>
+                                            <a class="entity-detail-link cal-deadline-title" href="@($"/projects/{t.ProjectId}?task={t.Id}")">@t.Title</a>
                                             <span class="cal-deadline-date">@t.DueDate!.Value.ToString("MMM d")</span>
                                         </div>
                                     }

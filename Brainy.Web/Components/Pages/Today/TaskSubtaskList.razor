@@ -17,7 +17,7 @@
                 <MudCheckBox T="bool" Value="isDone" Dense="true" Size="Size.Small"
                              Color="Color.Success"
                              ValueChanged="@(v => HandleToggleAsync(s.Id, v))" />
-                <span class="td-subtask-title @(isDone ? "td-subtask-title--done" : "")">@s.Title</span>
+                <a class="entity-detail-link td-subtask-title @(isDone ? "td-subtask-title--done" : "")" href="@($"/projects/{ProjectId}?task={s.Id}")">@s.Title</a>
                 @if (s.DueDate.HasValue)
                 {
                     <span class="td-subtask-due @(s.DueDate.Value.Date < Today && !isDone ? "td-subtask-due--overdue" : "")">
@@ -39,6 +39,7 @@
 @code {
     /// <summary>The parent task's non-archived subtasks, in display order.</summary>
     [Parameter] public IReadOnlyList<TodaySubtaskItemDto> Subtasks { get; set; } = [];
+    [Parameter, EditorRequired] public Guid ProjectId { get; set; }
 
     /// <summary>Raised with the subtask ID when the user marks it complete.</summary>
     [Parameter] public EventCallback<Guid> OnComplete { get; set; }

@@ -22,6 +22,31 @@ namespace Brainy.Web.Tests.ProductionSurface;
 
 public sealed class WeekPageRenderTests
 {
+    [Theory]
+    [InlineData("/today")]
+    [InlineData("/today/week")]
+    [InlineData("/tasks-hub")]
+    [InlineData("/tasks-calendar")]
+    [InlineData("/search?q=Owner")]
+    [InlineData("/project")]
+    public async Task TaskSurfaces_LinkToSelectedTaskWithinOwnedProject(string route)
+    {
+        await using var factory = new AuthenticatedWeekPageFactory();
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost")
+        });
+        await factory.SeedAsync();
+        await factory.SetTaskDueDateAsync();
+
+        using var response = await client.GetAsync(route == "/project" ? $"/projects/{factory.OwnerProjectId}" : route);
+        var content = await response.Content.ReadAsStringAsync();
+
+        response.EnsureSuccessStatusCode();
+        content.Should().Contain($"href=\"/projects/{factory.OwnerProjectId}?task={factory.OwnerTaskId}\"");
+        content.Should().NotContain("Other selected task");
+    }
+
     [Fact]
     public async Task AuthenticatedWeekPage_RendersOnlyCurrentUsersPlanningData()
     {
@@ -94,6 +119,8 @@ public sealed class WeekPageRenderTests
         private const string DatabaseName = "WeekPageRenderTests";
         public const string UserId = "week-web-user";
         public const string OtherUserId = "week-web-other";
+        public Guid OwnerProjectId { get; private set; }
+        public Guid OwnerTaskId { get; private set; }
 
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
@@ -173,6 +200,8 @@ public sealed class WeekPageRenderTests
                 Title = "Other selected task",
                 Status = TaskItemStatus.Todo
             };
+            OwnerProjectId = ownerProject.Id;
+            OwnerTaskId = ownerTask.Id;
 
             db.AddRange(
                 ownerProject,
@@ -207,6 +236,15 @@ public sealed class WeekPageRenderTests
                 UserId = UserId,
                 WidgetOrder = widgetOrder
             });
+            await db.SaveChangesAsync();
+        }
+
+        public async Task SetTaskDueDateAsync()
+        {
+            await using var scope = Services.CreateAsyncScope();
+            var db = scope.ServiceProvider.GetRequiredService<BrainyDbContext>();
+            var task = await db.Tasks.SingleAsync(t => t.Id == OwnerTaskId);
+            task.DueDate = new DateTime(2026, 6, 17);
             await db.SaveChangesAsync();
         }
 

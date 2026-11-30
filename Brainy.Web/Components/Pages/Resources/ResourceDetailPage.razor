@@ -209,7 +209,7 @@ else
                 {
                     <div class="rd-row">
                         <div class="rd-row__info">
-                            <a class="rd-row__name" href="javascript:void(0)" @onclick="() => OpenNoteAsync(note.Id)" @onclick:preventDefault>@note.Title</a>
+                            <a class="entity-detail-link rd-row__name" href="@($"/notes?open={note.Id}")" @onclick="() => OpenNoteAsync(note.Id)" @onclick:preventDefault>@note.Title</a>
                             <span class="rd-row__meta">Updated <UserLocalTime Utc="note.UpdatedAtUtc" Format="dd MMM yyyy" /></span>
                         </div>
                         <MudIconButton Icon="@Icons.Material.Filled.LinkOff"

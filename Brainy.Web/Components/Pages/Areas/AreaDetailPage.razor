@@ -263,7 +263,7 @@ else
                 {
                     <div class="area-row">
                         <div class="area-row__info">
-                            <a class="area-row__name" href="/projects/@row.ProjectId">@row.Item.Title</a>
+                            <a class="entity-detail-link area-row__name" href="@($"/projects/{row.ProjectId}?task={row.Item.Id}")">@row.Item.Title</a>
                             <div class="area-row__badges">
                                 <span class="area-badge area-badge--status area-status--@row.Item.Status.ToString().ToLower()">
                                     @TaskStatusLabel(row.Item.Status)
@@ -271,7 +271,7 @@ else
                                 <span class="area-badge area-badge--priority area-priority--@row.Item.Priority.ToString().ToLower()">
                                     @TaskPriorityLabel(row.Item.Priority)
                                 </span>
-                                <span class="area-badge area-badge--project">@row.ProjectName</span>
+                                <a class="entity-detail-link area-badge area-badge--project" href="@($"/projects/{row.ProjectId}")">@row.ProjectName</a>
                                 @if (row.Item.DueDate.HasValue)
                                 {
                                     <span class="area-badge area-badge--due @(IsOverdue(row.Item) ? "area-badge--overdue" : "")">
@@ -403,7 +403,7 @@ else
                 {
                     <div class="area-row">
                         <div class="area-row__info">
-                            <a class="area-row__name" href="/notes">@note.Title</a>
+                            <a class="entity-detail-link area-row__name" href="@($"/notes?open={note.Id}")">@note.Title</a>
                             <div class="area-row__badges">
                                 <span class="area-badge area-badge--para area-para--@note.ParaCategory.ToString().ToLower()">
                                     @ParaCategoryLabel(note.ParaCategory)

@@ -898,7 +898,7 @@
     {
         "Output"   => $"/outputs/{result.Id}",
         "Project"  => $"/projects/{result.Id}",
-        "Task"     => result.ProjectId.HasValue ? $"/projects/{result.ProjectId.Value}" : "/tasks-hub",
+        "Task"     => result.ProjectId.HasValue ? $"/projects/{result.ProjectId.Value}?task={result.Id}" : "/tasks-hub",
         "Area"     => $"/areas/{result.Id}",
         "Resource" => $"/resources/{result.Id}",
         "Idea"     => $"/ideas/{result.Id}",

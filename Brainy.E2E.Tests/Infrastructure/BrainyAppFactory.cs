@@ -1,6 +1,10 @@
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 namespace Brainy.E2E.Tests.Infrastructure;
@@ -31,6 +35,13 @@ public sealed class BrainyAppFactory : WebApplicationFactory<Program>
         // silently dropped by the browser. See BrainyWebApplicationFactory in Brainy.Web.Tests
         // for the same reasoning on the existing production-surface tests.
         builder.UseEnvironment("Development");
+
+        // Each browser test registers fresh accounts from the same loopback address.
+        // Keep the production registration throttle from limiting the size of this suite.
+        builder.ConfigureServices(services =>
+            services.PostConfigure<RateLimiterOptions>(options =>
+                options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(
+                    _ => RateLimitPartition.GetNoLimiter("e2e"))));
 
         builder.ConfigureAppConfiguration((_, configuration) =>
         {

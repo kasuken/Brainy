@@ -8,6 +8,7 @@
 @using Brainy.Application.DTOs.Tasks
 @using Brainy.Application.DTOs.Archives
 @using Brainy.Application.Interfaces.Services
+@using Brainy.Web.Components.Pages.Tasks
 @using Brainy.Domain.Enums
 @attribute [Authorize]
 @inject IProjectService ProjectService
@@ -1186,8 +1187,29 @@
         }
     }
 
-    private void ViewItem(ArchiveItem item)
+    private async Task ViewItem(ArchiveItem item)
     {
+        if (item.EntityType == "Task")
+        {
+            var task = await TaskService.GetByIdAsync(item.Id);
+            var archivedTask = _archivedTasks.FirstOrDefault(t => t.Id == item.Id);
+            if (task is null || archivedTask is null)
+            {
+                Snackbar.Add("This archived task is no longer available.", Severity.Error);
+                return;
+            }
+            var parameters = new DialogParameters<ArchivedTaskDetailsDialog>
+            {
+                { d => d.Task, task },
+                { d => d.ProjectName, archivedTask.ProjectName },
+                { d => d.ArchivedReason, archivedTask.ArchivedReason }
+            };
+            await DialogService.ShowAsync<ArchivedTaskDetailsDialog>(
+                "Archived task", parameters,
+                new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseOnEscapeKey = true });
+            return;
+        }
+
         var url = item.NavigationUrl ?? item.EntityType switch
         {
             "Project" => $"/projects/{item.Id}",

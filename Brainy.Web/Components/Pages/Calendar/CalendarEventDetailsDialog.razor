@@ -16,12 +16,19 @@
             @* Project / Area *@
             <div class="ced-meta-row">
                 <MudIcon Icon="@Icons.Material.Filled.FolderSpecial" Size="Size.Small" Class="ced-meta-icon" aria-hidden="true" />
-                <span class="ced-meta-value">@Item.ProjectName</span>
+                <a class="entity-detail-link ced-meta-value" href="@($"/projects/{Item.ProjectId}")" @onclick="Cancel">@Item.ProjectName</a>
                 @if (!string.IsNullOrWhiteSpace(Item.AreaName))
                 {
                     <span class="ced-meta-sep">·</span>
                     <MudIcon Icon="@Icons.Material.Filled.Category" Size="Size.Small" Class="ced-meta-icon" aria-hidden="true" />
-                    <span class="ced-meta-value">@Item.AreaName</span>
+                    @if (Item.AreaId.HasValue)
+                    {
+                        <a class="entity-detail-link ced-meta-value" href="@($"/areas/{Item.AreaId.Value}")" @onclick="Cancel">@Item.AreaName</a>
+                    }
+                    else
+                    {
+                        <span class="ced-meta-value">@Item.AreaName</span>
+                    }
                 }
             </div>
 
@@ -91,6 +98,9 @@
     </DialogContent>
     <DialogActions>
         <MudButton Variant="Variant.Text" Color="Color.Default" OnClick="Cancel">Close</MudButton>
+        <MudButton Variant="Variant.Text" Color="Color.Primary"
+                   Href="@($"/projects/{Item.ProjectId}?task={Item.TaskId}")"
+                   OnClick="Cancel">Edit task</MudButton>
         <MudButton Variant="Variant.Outlined" Color="Color.Warning"
                    StartIcon="@Icons.Material.Filled.Archive"
                    Disabled="_busy"

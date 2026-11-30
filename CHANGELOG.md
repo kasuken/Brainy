@@ -1,5 +1,15 @@
 # Changelog
 
+## [8.3.2] - 2026-11-30
+
+### Fixed
+
+- **Task detail navigation.** Task and subtask titles now link to the existing task editor in project context from Today, weekly planning and review, Tasks Hub, project boards and lists, area tasks, search, and calendar deadline summaries. Keyboard-accessible links preserve separate completion, selection, and drag controls. Task deep links reject missing, archived, foreign-user, and mismatched-project tasks.
+- **Related context links.** Area and weekly-review notes open the selected note, Resume Context goals open their details, and calendar details link to the task editor, project, and area. Resource titles are now keyboard-accessible.
+- **Archived task details.** Viewing a task from Archives now opens a read-only detail dialog with its full description, subtasks, project context, and archive reason instead of a project list that hides that task.
+
+---
+
 ## [8.3.1] - 2026-11-23
 
 ### Added

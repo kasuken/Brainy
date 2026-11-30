@@ -58,4 +58,10 @@ public record ResumeContextDto(
     string? RestartNote,
 
     /// <summary>True when the task has at least one non-archived waiting subtask.</summary>
-    bool HasWaitingSubtasks = false);
+    bool HasWaitingSubtasks = false,
+
+    /// <summary>ID of the next actionable subtask, used to open its details.</summary>
+    Guid? NextSubtaskId = null,
+
+    /// <summary>ID of the nearest unresolved prerequisite within the task's project.</summary>
+    Guid? UnresolvedDependencyId = null);
