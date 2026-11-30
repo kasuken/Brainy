@@ -60,7 +60,7 @@
                     @if (Task.Subtasks.Count > 0)
                     {
                         <span class="td-focus-next-step-label">Subtasks:</span>
-                        <TaskSubtaskList Subtasks="Task.Subtasks" Today="Today"
+                        <TaskSubtaskList Subtasks="Task.Subtasks" ProjectId="Task.ProjectId" Today="Today"
                                          OnComplete="HandleSubtaskCompleteAsync"
                                          OnReopen="HandleSubtaskReopenAsync"
                                          OnSetInProgress="HandleSubtaskSetInProgressAsync" />
@@ -126,7 +126,7 @@
                     </MudChip>
                 </div>
 
-                <h2 class="td-focus-card-title">@_recommendation.Title</h2>
+                <h2 class="td-focus-card-title"><a class="entity-detail-link" href="@($"/projects/{_recommendation.ProjectId}?task={_recommendation.Id}")">@_recommendation.Title</a></h2>
 
                 <div class="td-task-meta td-focus-card-meta">
                     <a class="td-task-project" href="@($"/projects/{_recommendation.ProjectId}")">@_recommendation.ProjectName</a>

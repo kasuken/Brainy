@@ -153,6 +153,7 @@ public class ResumeContextServiceTests
         result!.HasSubtasks.Should().BeTrue();
         result.HasWaitingSubtasks.Should().BeTrue();
         result.NextSubtaskTitle.Should().Be("Next up");
+        result.NextSubtaskId.Should().Be(nextSubtask.Id);
     }
 
     [Fact]
@@ -171,6 +172,7 @@ public class ResumeContextServiceTests
 
         result.Should().NotBeNull();
         result!.NextSubtaskTitle.Should().BeNull();
+        result.NextSubtaskId.Should().BeNull();
         result.HasWaitingSubtasks.Should().BeTrue();
     }
 
@@ -210,6 +212,7 @@ public class ResumeContextServiceTests
         result.Should().NotBeNull();
         result!.IsBlocked.Should().BeTrue();
         result.UnresolvedDependencyTitle.Should().Be("Prerequisite");
+        result.UnresolvedDependencyId.Should().Be(prerequisite.Id);
     }
 
     [Fact]
@@ -229,6 +232,7 @@ public class ResumeContextServiceTests
         result.Should().NotBeNull();
         result!.IsBlocked.Should().BeFalse();
         result.UnresolvedDependencyTitle.Should().BeNull();
+        result.UnresolvedDependencyId.Should().BeNull();
     }
 
     // ── GetAsync: most recently linked item, user-scoped ────────────────────────

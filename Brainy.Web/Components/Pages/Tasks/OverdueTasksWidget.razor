@@ -31,7 +31,7 @@
             {
                 <div class="td-task @PriorityClass(t.Priority) td-task--overdue">
                     <div class="td-task-body">
-                        <h3 class="td-task-title">@t.Title</h3>
+                        <h3 class="td-task-title"><a class="entity-detail-link" href="@($"/projects/{t.ProjectId}?task={t.Id}")">@t.Title</a></h3>
                         <div class="td-task-meta">
                             <span class="td-task-project">@t.ProjectName</span>
                             <MudChip T="string" Size="Size.Small" Color="@PriorityColor(t.Priority)" Variant="Variant.Outlined">

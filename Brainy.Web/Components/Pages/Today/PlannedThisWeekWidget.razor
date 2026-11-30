@@ -81,7 +81,7 @@
                     <article class="td-week-plan__task @PriorityClass(task.Priority)" @key="task.Id">
                         <div class="td-week-plan__task-copy">
                             <a class="td-week-plan__project" href="@($"/projects/{task.ProjectId}")">@task.ProjectName</a>
-                            <h3 class="td-week-plan__task-title">@task.Title</h3>
+                            <h3 class="td-week-plan__task-title"><a class="entity-detail-link" href="@($"/projects/{task.ProjectId}?task={task.Id}")">@task.Title</a></h3>
                             <div class="td-week-plan__meta">
                                 <span>@task.Priority priority</span>
                                 @if (task.DueDate.HasValue)

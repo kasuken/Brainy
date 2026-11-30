@@ -175,7 +175,7 @@ else
 
                                     <div class="tb-card__inner">
                                         <div class="tb-card__head">
-                                            <div class="tb-card__title">@task.Title</div>
+                                            <a class="entity-detail-link tb-card__title" href="@($"/projects/{ProjectId}?task={task.Id}")" draggable="false">@task.Title</a>
                                             @if (_selectMode || isSelected)
                                             {
                                                 <label class="tb-card__checkbox-wrap"

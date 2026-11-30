@@ -3,7 +3,7 @@
 
 <div class="td-task @PriorityClass(Task.Priority) @AdditionalClass">
     <div class="td-task-body">
-        <p class="td-task-title">@Task.Title</p>
+        <p class="td-task-title"><a class="entity-detail-link" href="@($"/projects/{Task.ProjectId}?task={Task.Id}")">@Task.Title</a></p>
         <div class="td-task-meta">
             <a class="td-task-project" href="@($"/projects/{Task.ProjectId}")">@Task.ProjectName</a>
             <MudChip T="string" Size="Size.Small" Color="@PriorityColor(Task.Priority)" Variant="Variant.Outlined">
@@ -16,7 +16,7 @@
         </div>
         @if (Task.Subtasks.Count > 0)
         {
-            <TaskSubtaskList Subtasks="Task.Subtasks" Today="Today"
+            <TaskSubtaskList Subtasks="Task.Subtasks" ProjectId="Task.ProjectId" Today="Today"
                              OnComplete="OnComplete" OnReopen="OnReopen" OnSetInProgress="OnSetInProgress" />
         }
     </div>

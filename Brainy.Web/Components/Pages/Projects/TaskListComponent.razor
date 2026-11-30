@@ -117,9 +117,9 @@ else
                     </div>
 
                     <div class="tl-col tl-col--title">
-                        <div class="tl-task-title @(task.Status == TaskItemStatus.Done ? "tl-task-title--done" : "")">
+                        <a class="entity-detail-link tl-task-title @(task.Status == TaskItemStatus.Done ? "tl-task-title--done" : "")" href="@($"/projects/{ProjectId}?task={task.Id}")">
                             @task.Title
-                        </div>
+                        </a>
                         @if (!string.IsNullOrWhiteSpace(task.Description))
                         {
                             <div class="tl-task-desc">@task.Description</div>
@@ -156,7 +156,7 @@ else
                                                 </svg>
                                             }
                                         </button>
-                                        <span class="tl-subtask__title">@sub.Title</span>
+                                        <a class="entity-detail-link tl-subtask__title" href="@($"/projects/{ProjectId}?task={sub.Id}")">@sub.Title</a>
                                         @if (subDependency.HasDependencies)
                                         {
                                            <span class="tl-subtask__dependency @(subDependency.IsBlocked ? "tl-subtask__dependency--blocked" : null)"

@@ -1012,6 +1012,10 @@ else
     };
 
     [Parameter] public Guid ProjectId { get; set; }
+    [SupplyParameterFromQuery(Name = "task")] public Guid? SelectedTaskId { get; set; }
+
+    private (Guid ProjectId, Guid TaskId)? _openedTask;
+    private TaskItemDto? _selectedTask;
 
     private bool _loading = true;
     private DateTime _today = DateTime.Today;
@@ -1038,6 +1042,8 @@ else
 
     protected override async Task OnParametersSetAsync()
     {
+        if (!SelectedTaskId.HasValue)
+            _openedTask = null;
         if (!_loading)
         {
             await _cts.CancelAsync();
@@ -1057,7 +1063,43 @@ else
         _outputs = _detail is not null
             ? await OutputService.GetByProjectAsync(ProjectId)
             : [];
+        _selectedTask = _detail is not null && SelectedTaskId.HasValue
+            ? await TaskService.GetByIdAsync(SelectedTaskId.Value)
+            : null;
         _loading = false;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_loading || !SelectedTaskId.HasValue || _openedTask == (ProjectId, SelectedTaskId.Value))
+            return;
+
+        var requestedTask = (ProjectId: ProjectId, TaskId: SelectedTaskId.Value);
+        _openedTask = requestedTask;
+        var task = _selectedTask;
+        if (_detail is null || task is null || _detail.Id != requestedTask.ProjectId
+            || task.Id != requestedTask.TaskId || task.ProjectId != requestedTask.ProjectId
+            || task.IsArchived || _detail.IsArchived || _detail.IsReadOnly)
+        {
+            Snackbar.Add("This task is unavailable in this project.", Severity.Error);
+            return;
+        }
+
+        var parameters = new DialogParameters<TaskEditorDialog>
+        {
+            { d => d.ProjectId, task.ProjectId },
+            { d => d.TaskId, task.Id }
+        };
+        var dialog = await DialogService.ShowAsync<TaskEditorDialog>(
+            task.ParentTaskId.HasValue ? "Edit Subtask" : "Edit Task", parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseOnEscapeKey = true });
+        var result = await dialog.Result;
+        if (result is { Canceled: false })
+        {
+            await OnBoardTaskChanged();
+            StateHasChanged();
+        }
+        Nav.NavigateTo($"/projects/{ProjectId}", replace: true);
     }
 
     private void StartProgressPolling()

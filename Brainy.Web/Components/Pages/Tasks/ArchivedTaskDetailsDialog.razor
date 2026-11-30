@@ -1,0 +1,65 @@
+@using Brainy.Application.DTOs.Tasks
+@inject IDialogService DialogService
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@Task.Title</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudStack Spacing="3">
+            <MudText Typo="Typo.caption">Archived context · Read only</MudText>
+            <MudLink Href="@($"/projects/{Task.ProjectId}")" OnClick="Close">@ProjectName</MudLink>
+            <MudText Typo="Typo.body2">@Task.Status · @Task.Priority priority</MudText>
+            @if (Task.DueDate.HasValue)
+            {
+                <MudText Typo="Typo.body2">Due @Task.DueDate.Value.ToString("MMM d, yyyy")</MudText>
+            }
+            @if (!string.IsNullOrWhiteSpace(Task.Description))
+            {
+                <MudText Typo="Typo.body1" Class="archived-task-description">@Task.Description</MudText>
+            }
+            @if (!string.IsNullOrWhiteSpace(ArchivedReason))
+            {
+                <MudText Typo="Typo.body2">Archived because: @ArchivedReason</MudText>
+            }
+            @if (Task.Subtasks is { Count: > 0 })
+            {
+                <MudText Typo="Typo.subtitle2">Subtasks</MudText>
+                @foreach (var subtask in Task.Subtasks)
+                {
+                    <MudButton Variant="Variant.Text" OnClick="() => OpenSubtaskAsync(subtask)" @key="subtask.Id">
+                        @subtask.Title · @subtask.Status
+                    </MudButton>
+                }
+            }
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Close">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+<style>
+    .archived-task-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
+    [Parameter, EditorRequired] public TaskItemDto Task { get; set; } = default!;
+    [Parameter, EditorRequired] public string ProjectName { get; set; } = string.Empty;
+    [Parameter] public string? ArchivedReason { get; set; }
+
+    private void Close() => MudDialog.Close();
+
+    private async Task OpenSubtaskAsync(TaskItemDto subtask)
+    {
+        var parameters = new DialogParameters<ArchivedTaskDetailsDialog>
+        {
+            { d => d.Task, subtask },
+            { d => d.ProjectName, ProjectName }
+        };
+        await DialogService.ShowAsync<ArchivedTaskDetailsDialog>(
+            "Archived subtask", parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseOnEscapeKey = true });
+    }
+}

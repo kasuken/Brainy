@@ -216,7 +216,7 @@
                                 {
                                     <article class="wr-item" @key="item.NoteId">
                                         <div>
-                                            <p class="wr-item__title">@item.Title</p>
+                                            <p class="wr-item__title"><a class="entity-detail-link" href="@($"/notes?open={item.NoteId}")">@item.Title</a></p>
                                             <p class="wr-item__meta">Captured <UserLocalTime Utc="item.CreatedAtUtc" /></p>
                                         </div>
                                         <div class="wr-item__actions">
@@ -289,7 +289,7 @@
                                 {
                                     <article class="wr-item" @key="task.Id">
                                         <div>
-                                            <p class="wr-item__title">@task.ProjectEmoji @task.Title</p>
+                                            <p class="wr-item__title"><a class="entity-detail-link" href="@($"/projects/{task.ProjectId}?task={task.Id}")">@task.ProjectEmoji @task.Title</a></p>
                                             <p class="wr-item__meta">@task.ProjectName · @task.AttentionReason</p>
                                         </div>
                                         <div class="wr-item__actions">
@@ -316,7 +316,7 @@
                                 {
                                     <article class="wr-item" @key="candidate.Task.Id">
                                         <div>
-                                            <p class="wr-item__title">@candidate.Task.ProjectEmoji @candidate.Task.Title</p>
+                                            <p class="wr-item__title"><a class="entity-detail-link" href="@($"/projects/{candidate.Task.ProjectId}?task={candidate.Task.Id}")">@candidate.Task.ProjectEmoji @candidate.Task.Title</a></p>
                                             <p class="wr-item__meta">From @candidate.PreviousWeekStartDate.ToString("MMM d")</p>
                                         </div>
                                         <div class="wr-item__actions">
@@ -357,7 +357,7 @@
                         {
                             <article class="wr-item" @key="note.NoteId">
                                 <div>
-                                    <p class="wr-item__title">@note.Title</p>
+                                    <p class="wr-item__title"><a class="entity-detail-link" href="@($"/notes?open={note.NoteId}")">@note.Title</a></p>
                                     <p class="wr-item__meta">@note.Rationale</p>
                                 </div>
                                 <div class="wr-item__actions">

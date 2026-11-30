@@ -464,7 +464,7 @@
                             <div class="rep-card-header">
                                 <span class="rep-card-icon" aria-hidden="true">@r.Emoji</span>
                                 <div style="display:flex; flex-direction:column; gap:0.2rem;">
-                                    <h3 class="rep-card-title">@r.Name</h3>
+                                    <h3 class="rep-card-title"><a class="entity-detail-link" href="@($"/resources/{r.Id}")" @onclick:stopPropagation>@r.Name</a></h3>
                                     @if (!string.IsNullOrWhiteSpace(r.Topic))
                                     {
                                         <span class="rep-card-topic">@r.Topic</span>

@@ -568,7 +568,7 @@
                                         <div class="wk-task-card__row">
                                             <div>
                                                 <h3 class="wk-task-title">
-                                                    <a href="@($"/projects/{task.ProjectId}")">@task.Title</a>
+                                                    <a class="entity-detail-link" href="@($"/projects/{task.ProjectId}?task={task.Id}")">@task.Title</a>
                                                 </h3>
                                                 <div class="wk-meta">
                                                     <span class="wk-meta__pill">@GetTaskStatusLabel(task.Status)</span>
@@ -593,7 +593,7 @@
 
                                                 @if (task.NextAction is not null)
                                                 {
-                                                    <p class="wk-task-note">Next unfinished subtask: <strong>@task.NextAction.Title</strong></p>
+                                                    <p class="wk-task-note">Next unfinished subtask: <a class="entity-detail-link" href="@($"/projects/{task.ProjectId}?task={task.NextAction.Id}")">@task.NextAction.Title</a></p>
                                                 }
                                                 @if (!string.IsNullOrWhiteSpace(task.SelectionBlockReason))
                                                 {
@@ -665,7 +665,7 @@
                                                 <article class="wk-task-card">
                                                     <div class="wk-task-card__row">
                                                         <div>
-                                                            <h4 class="wk-task-title">@task.Title</h4>
+                                                            <h4 class="wk-task-title"><a class="entity-detail-link" href="@($"/projects/{task.ProjectId}?task={task.Id}")">@task.Title</a></h4>
                                                             <div class="wk-meta">
                                                                 <span class="wk-meta__pill">@GetTaskStatusLabel(task.Status)</span>
                                                                 <span class="wk-meta__pill">@GetPriorityLabel(task.Priority)</span>
@@ -680,7 +680,7 @@
                                                             </div>
                                                             @if (task.NextAction is not null)
                                                             {
-                                                                <p class="wk-task-note">Next unfinished subtask: <strong>@task.NextAction.Title</strong></p>
+                                                                <p class="wk-task-note">Next unfinished subtask: <a class="entity-detail-link" href="@($"/projects/{task.ProjectId}?task={task.NextAction.Id}")">@task.NextAction.Title</a></p>
                                                             }
                                                         </div>
 
@@ -758,8 +758,8 @@
                                             <article class="wk-task-card" @key="task.Id">
                                                 <div class="wk-task-card__row">
                                                     <div>
-                                                        <p class="wk-task-project">@task.ProjectEmoji @task.ProjectName</p>
-                                                        <h4 class="wk-task-title">@task.Title</h4>
+                                                        <p class="wk-task-project"><a class="entity-detail-link" href="@($"/projects/{task.ProjectId}")">@task.ProjectEmoji @task.ProjectName</a></p>
+                                                        <h4 class="wk-task-title"><a class="entity-detail-link" href="@($"/projects/{task.ProjectId}?task={task.Id}")">@task.Title</a></h4>
                                                         <div class="wk-meta">
                                                             <span class="wk-meta__pill">@GetTaskStatusLabel(task.Status)</span>
                                                             <span class="wk-meta__pill">@GetProjectStatusLabel(task.ProjectStatus)</span>
@@ -810,7 +810,7 @@
                                     <article class="wk-carry-card">
                                         <div class="wk-task-card__row">
                                             <div>
-                                                <h3 class="wk-task-title">@candidate.Task.ProjectEmoji @candidate.Task.Title</h3>
+                                                <h3 class="wk-task-title"><a class="entity-detail-link" href="@($"/projects/{candidate.Task.ProjectId}?task={candidate.Task.Id}")">@candidate.Task.ProjectEmoji @candidate.Task.Title</a></h3>
                                                 <div class="wk-meta">
                                                     <span class="wk-meta__pill">From @candidate.PreviousWeekStartDate.ToString("MMM d")</span>
                                                     <span class="wk-meta__pill">@GetTaskStatusLabel(candidate.Task.Status)</span>
@@ -1122,7 +1122,7 @@
             <div class="wk-task-card__row">
                 <div>
                     <p class="wk-task-project">@task.ProjectEmoji @task.ProjectName</p>
-                    <h4 class="wk-task-title">@task.Title</h4>
+                    <h4 class="wk-task-title"><a class="entity-detail-link" href="@($"/projects/{task.ProjectId}?task={task.Id}")">@task.Title</a></h4>
                     <div class="wk-meta">
                         <span class="wk-meta__pill">@GetTaskStatusLabel(task.Status)</span>
                         @if (task.DueDate.HasValue)

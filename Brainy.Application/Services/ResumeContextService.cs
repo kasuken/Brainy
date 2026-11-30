@@ -81,18 +81,17 @@ internal sealed class ResumeContextService(
         // Mirrors the "blocked" definition used everywhere else current-focus eligibility
         // is decided (SetCurrentTaskAsync, CurrentTaskRecommendationService, FocusPickerDialog):
         // an incomplete prerequisite, not the manual "Waiting" status.
-        var unresolvedDependencyTitle = task.Dependencies
+        var unresolvedDependency = task.Dependencies
             .Where(d => d.DependsOnTask.Status != TaskItemStatus.Done)
             .OrderBy(d => d.DependsOnTask.DueDate ?? DateTime.MaxValue)
             .ThenBy(d => d.DependsOnTask.Title)
-            .Select(d => d.DependsOnTask.Title)
+            .Select(d => d.DependsOnTask)
             .FirstOrDefault();
 
-        var nextSubtaskTitle = task.Subtasks
+        var nextSubtask = task.Subtasks
             .Where(s => s.Status is TaskItemStatus.Todo or TaskItemStatus.InProgress)
             .OrderBy(s => s.SortOrder)
             .ThenBy(s => s.CreatedAtUtc)
-            .Select(s => s.Title)
             .FirstOrDefault();
 
         var linkedItem = await GetMostRecentLinkedItemAsync(userId, task.ProjectId, cancellationToken)
@@ -102,10 +101,10 @@ internal sealed class ResumeContextService(
             TaskId: task.Id,
             TaskStatus: task.Status,
             IsArchived: task.IsArchived,
-            IsBlocked: unresolvedDependencyTitle is not null,
-            UnresolvedDependencyTitle: unresolvedDependencyTitle,
+            IsBlocked: unresolvedDependency is not null,
+            UnresolvedDependencyTitle: unresolvedDependency?.Title,
             HasSubtasks: task.Subtasks.Count > 0,
-            NextSubtaskTitle: nextSubtaskTitle,
+            NextSubtaskTitle: nextSubtask?.Title,
             MostRecentLinkedItem: linkedItem,
             ProjectId: task.ProjectId,
             ProjectName: task.Project.Name,
@@ -114,7 +113,9 @@ internal sealed class ResumeContextService(
             GoalTitle: task.Project.Goal?.Title,
             GoalDueDate: task.Project.Goal?.TargetDate,
             RestartNote: task.RestartNote,
-            HasWaitingSubtasks: task.Subtasks.Any(s => s.Status == TaskItemStatus.Waiting));
+            HasWaitingSubtasks: task.Subtasks.Any(s => s.Status == TaskItemStatus.Waiting),
+            NextSubtaskId: nextSubtask?.Id,
+            UnresolvedDependencyId: unresolvedDependency?.Id);
     }
 
     /// <summary>
