@@ -15,10 +15,6 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <!-- Keep the explicit override aligned with the patched .NET servicing release. -->
-    <PackageReference Include="Microsoft.Extensions.AI" Version="11.0.1" />
-    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
