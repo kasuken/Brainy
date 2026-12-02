@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.RegularExpressions;
 using AwesomeAssertions;
 using Xunit;
 
@@ -90,6 +91,39 @@ public sealed class ProductionSurfaceTests(BrainyWebApplicationFactory factory)
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         content.Should().Contain("second brain");
         content.Should().MatchRegex("href=\"marketing[^\"]*\\.css\"");
+    }
+
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/Account/Login")]
+    [InlineData("/Account/Register")]
+    public async Task PublicPages_ServeFingerprintedBrandingAssets(string path)
+    {
+        using var client = factory.CreateClient(new()
+        {
+            AllowAutoRedirect = false,
+            BaseAddress = new Uri("https://localhost")
+        });
+
+        using var response = await client.GetAsync(path);
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        var content = await response.Content.ReadAsStringAsync();
+
+        var logo = Regex.Match(content, "src=\"(?<url>img/logo\\.[a-z0-9]+\\.webp)\"");
+        var favicon = Regex.Match(content, "href=\"(?<url>favicon\\.[a-z0-9]+\\.ico)\"");
+        logo.Success.Should().BeTrue("the page should use the fingerprinted WebP logo");
+        favicon.Success.Should().BeTrue("the page should use the fingerprinted favicon");
+        content.Should().NotContain("img/logo.png");
+
+        using var logoResponse = await client.GetAsync("/" + logo.Groups["url"].Value);
+        logoResponse.StatusCode.Should().Be(HttpStatusCode.OK);
+        logoResponse.Content.Headers.ContentType?.MediaType.Should().Be("image/webp");
+        (await logoResponse.Content.ReadAsByteArrayAsync()).Length.Should().BeGreaterThan(0);
+
+        using var faviconResponse = await client.GetAsync("/" + favicon.Groups["url"].Value);
+        faviconResponse.StatusCode.Should().Be(HttpStatusCode.OK);
+        faviconResponse.Content.Headers.ContentType?.MediaType.Should().BeOneOf("image/x-icon", "image/vnd.microsoft.icon");
+        (await faviconResponse.Content.ReadAsByteArrayAsync()).Length.Should().BeGreaterThan(0);
     }
 
     [Fact]

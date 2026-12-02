@@ -1,5 +1,18 @@
 # Changelog
 
+## [8.3.3] - 2026-12-02
+
+### Changed
+
+- **Smaller logo downloads.** Account pages, marketing pages, and the app header now use a compact WebP logo with fingerprinted asset URLs for reliable cache updates.
+- **Maintenance updates.** Updated test dependencies and CI actions while retaining .NET 10 and the shared production release workflow.
+
+### Fixed
+
+- **Browser icon.** Added a dedicated favicon with a fingerprinted URL instead of using the full-size logo as the browser icon.
+
+---
+
 ## [8.3.2] - 2026-11-30
 
 ### Fixed
