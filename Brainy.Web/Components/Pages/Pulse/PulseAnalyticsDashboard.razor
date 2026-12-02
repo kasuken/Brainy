@@ -65,9 +65,9 @@
                      aria-label="@MomentumAriaLabel">
                     <MudChart ChartType="ChartType.Line"
                               ChartSeries="_momentumSeries"
-                              XAxisLabels="_dailyLabels"
+                              ChartLabels="_dailyLabels"
                               ChartOptions="_momentumOptions"
-                              AxisChartOptions="_axisOptions"
+                              MatchBoundsToSize="true"
                               LegendPosition="Position.Bottom"
                               Width="100%"
                               Height="280px" />
@@ -88,9 +88,9 @@
                      aria-label="@WeekdayAriaLabel">
                     <MudChart ChartType="ChartType.Bar"
                               ChartSeries="_weekdaySeries"
-                              XAxisLabels="_weekdayLabels"
+                              ChartLabels="_weekdayLabels"
                               ChartOptions="_barOptions"
-                              AxisChartOptions="_axisOptions"
+                              MatchBoundsToSize="true"
                               Width="100%"
                               Height="245px" />
                 </div>
@@ -110,9 +110,9 @@
                      aria-label="@TimeBlockAriaLabel">
                     <MudChart ChartType="ChartType.Bar"
                               ChartSeries="_timeBlockSeries"
-                              XAxisLabels="_timeBlockLabels"
-                              ChartOptions="_barOptions"
-                              AxisChartOptions="_timeAxisOptions"
+                              ChartLabels="_timeBlockLabels"
+                              ChartOptions="_timeBarOptions"
+                              MatchBoundsToSize="true"
                               Width="100%"
                               Height="245px" />
                 </div>
@@ -134,8 +134,8 @@
                          role="img"
                          aria-label="@ActivityMixAriaLabel">
                         <MudChart ChartType="ChartType.Donut"
-                                  InputData="_activityMixData"
-                                  InputLabels="_activityMixLabels"
+                                  ChartSeries="_activityMixSeries"
+                                  ChartLabels="_activityMixLabels"
                                   ChartOptions="_mixOptions"
                                   Width="210px"
                                   Height="210px" />
@@ -534,17 +534,18 @@
 </style>
 
 @code {
-    private static readonly ChartOptions MomentumOptions = new()
+    private static readonly LineChartOptions MomentumOptions = new()
     {
         ChartPalette = ["#2f756d", "#c9793d"],
         ShowLegend = true,
         LineStrokeWidth = 3,
+        ShowDataMarkers = true,
         YAxisLines = true,
         XAxisLines = false,
         YAxisRequireZeroPoint = true,
     };
 
-    private static readonly ChartOptions BarOptions = new()
+    private static readonly BarChartOptions BarOptions = new()
     {
         ChartPalette = ["#c9793d"],
         ShowLegend = false,
@@ -552,41 +553,37 @@
         XAxisLines = false,
     };
 
-    private static readonly ChartOptions MixOptions = new()
+    private static readonly DonutChartOptions MixOptions = new()
     {
         ChartPalette = ["#c9793d", "#2f756d", "#d1a13b", "#536f91", "#9c8072"],
         ShowLegend = false,
     };
 
-    private static readonly AxisChartOptions AxisOptions = new()
+    private static readonly BarChartOptions TimeBarOptions = new()
     {
-        MatchBoundsToSize = true,
-    };
-
-    private static readonly AxisChartOptions TimeAxisOptions = new()
-    {
-        MatchBoundsToSize = true,
-        LabelRotation = 18,
-        LabelExtraHeight = 16,
+        ChartPalette = ["#c9793d"],
+        ShowLegend = false,
+        YAxisLines = true,
+        XAxisLines = false,
+        XAxisLabelRotation = 18,
     };
 
     /// <summary>The time-based analytics to visualize.</summary>
     [Parameter, EditorRequired]
     public PulseAnalyticsDto Analytics { get; set; } = default!;
 
-    private readonly ChartOptions _momentumOptions = MomentumOptions;
-    private readonly ChartOptions _barOptions = BarOptions;
-    private readonly ChartOptions _mixOptions = MixOptions;
-    private readonly AxisChartOptions _axisOptions = AxisOptions;
-    private readonly AxisChartOptions _timeAxisOptions = TimeAxisOptions;
-    private List<ChartSeries> _momentumSeries = [];
-    private List<ChartSeries> _weekdaySeries = [];
-    private List<ChartSeries> _timeBlockSeries = [];
+    private readonly LineChartOptions _momentumOptions = MomentumOptions;
+    private readonly BarChartOptions _barOptions = BarOptions;
+    private readonly BarChartOptions _timeBarOptions = TimeBarOptions;
+    private readonly DonutChartOptions _mixOptions = MixOptions;
+    private List<ChartSeries<double>> _momentumSeries = [];
+    private List<ChartSeries<double>> _weekdaySeries = [];
+    private List<ChartSeries<double>> _timeBlockSeries = [];
+    private List<ChartSeries<double>> _activityMixSeries = [];
     private string[] _dailyLabels = [];
     private string[] _weekdayLabels = [];
     private string[] _timeBlockLabels = [];
     private string[] _activityMixLabels = [];
-    private double[] _activityMixData = [];
 
     private string InsightTitle =>
         Analytics.ForwardProgressActivities == 0
@@ -676,42 +673,47 @@
 
         _momentumSeries =
         [
-            new ChartSeries
+            new ChartSeries<double>
             {
                 Name = "All activity",
-                Data = Analytics.DailyActivity.Select(day => (double)day.TotalActivities).ToArray(),
-                ShowDataMarkers = true,
+                Data = new ChartData<double>(Analytics.DailyActivity.Select(day => (double)day.TotalActivities).ToArray()),
             },
-            new ChartSeries
+            new ChartSeries<double>
             {
                 Name = "Forward progress",
-                Data = Analytics.DailyActivity.Select(day => (double)day.ForwardProgressActivities).ToArray(),
-                ShowDataMarkers = true,
+                Data = new ChartData<double>(Analytics.DailyActivity.Select(day => (double)day.ForwardProgressActivities).ToArray()),
             },
         ];
 
         _weekdayLabels = Analytics.ProductiveWeekdays.Select(bucket => bucket.Label).ToArray();
         _weekdaySeries =
         [
-            new ChartSeries
+            new ChartSeries<double>
             {
                 Name = "Average forward progress",
-                Data = Analytics.ProductiveWeekdays.Select(bucket => bucket.Value).ToArray(),
+                Data = new ChartData<double>(Analytics.ProductiveWeekdays.Select(bucket => bucket.Value).ToArray()),
             },
         ];
 
         _timeBlockLabels = Analytics.ProductiveTimeBlocks.Select(bucket => bucket.Label).ToArray();
         _timeBlockSeries =
         [
-            new ChartSeries
+            new ChartSeries<double>
             {
                 Name = "Forward progress",
-                Data = Analytics.ProductiveTimeBlocks.Select(bucket => bucket.Value).ToArray(),
+                Data = new ChartData<double>(Analytics.ProductiveTimeBlocks.Select(bucket => bucket.Value).ToArray()),
             },
         ];
 
         _activityMixLabels = Analytics.ActivityMix.Select(bucket => bucket.Label).ToArray();
-        _activityMixData = Analytics.ActivityMix.Select(bucket => bucket.Value).ToArray();
+        _activityMixSeries =
+        [
+            new ChartSeries<double>
+            {
+                Name = "Activity mix",
+                Data = new ChartData<double>(Analytics.ActivityMix.Select(bucket => bucket.Value).ToArray()),
+            },
+        ];
     }
 
     private double BucketValue(string label) =>

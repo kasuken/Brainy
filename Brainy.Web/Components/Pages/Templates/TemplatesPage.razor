@@ -20,7 +20,7 @@
         Instantiating a template is a plain create — the normal project limit for your plan still applies.
     </p>
 
-    <MudTabs @bind-ActivePanelIndex="_activeTab" Elevation="0" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-4">
+    <MudTabs @bind-ActivePanelIndex="_activeTab" Elevation="0" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pa-4">
         <MudTabPanel Text="Project Templates">
             <div class="d-flex justify-space-between align-center mb-4">
                 <MudText Typo="Typo.body2" Color="Color.Secondary">@_projectTemplates.Count template(s)</MudText>

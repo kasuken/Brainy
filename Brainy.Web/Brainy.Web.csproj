@@ -25,14 +25,14 @@
 
   <ItemGroup>
     <PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-    <PackageReference Include="Heron.MudCalendar" Version="3.4.0" />
+    <PackageReference Include="Heron.MudCalendar" Version="4.0.1" />
     <PackageReference Include="Markdig" Version="1.2.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.2.0" />
-    <PackageReference Include="MudBlazor" Version="8.4.0" />
+    <PackageReference Include="MudBlazor" Version="9.9.0" />
     <!-- OpenTelemetry traces/metrics/logs (issue #322). Disabled by default at runtime
          (Telemetry:Enabled=false); see Brainy.Web/Telemetry/DependencyInjection.cs. -->
     <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.18.0" />

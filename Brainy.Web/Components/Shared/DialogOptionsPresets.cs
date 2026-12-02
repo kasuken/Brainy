@@ -104,7 +104,7 @@ public static class DialogServiceExtensions
         ArgumentException.ThrowIfNullOrWhiteSpace(confirmText);
         ArgumentException.ThrowIfNullOrWhiteSpace(cancelText);
 
-        var result = await dialogService.ShowMessageBox(
+        var result = await dialogService.ShowMessageBoxAsync(
             title,
             message,
             yesText: confirmText,

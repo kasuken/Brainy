@@ -1398,7 +1398,7 @@
 
     private async Task ConfirmArchive(Guid id, string name)
     {
-        var box = await DialogService.ShowMessageBox(
+        var box = await DialogService.ShowMessageBoxAsync(
             "Archive area",
             $"Archive \"{name}\"? Its active projects, resources, goals, notes, ideas, and outputs must be archived or reassigned first.",
             yesText: "Archive", cancelText: "Cancel");
@@ -1420,7 +1420,7 @@
 
     private async Task ConfirmRestore(Guid id, string name)
     {
-        var box = await DialogService.ShowMessageBox(
+        var box = await DialogService.ShowMessageBoxAsync(
             "Restore area",
             $"Restore \"{name}\" to active areas?",
             yesText: "Restore", cancelText: "Cancel");
@@ -1435,7 +1435,7 @@
 
     private async Task ConfirmDelete(Guid id, string name)
     {
-        var box = await DialogService.ShowMessageBox(
+        var box = await DialogService.ShowMessageBoxAsync(
             "Delete area",
             $"Permanently delete \"{name}\"? This cannot be undone.",
             yesText: "Delete", noText: "Cancel");

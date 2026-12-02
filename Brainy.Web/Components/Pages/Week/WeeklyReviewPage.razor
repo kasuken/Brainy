@@ -486,7 +486,7 @@
 
     private async Task QuickArchiveInboxNoteAsync(Guid noteId, string title)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Archive Note",
             $"Archive \"{title}\" without processing?",
             yesText: "Archive", cancelText: "Cancel");

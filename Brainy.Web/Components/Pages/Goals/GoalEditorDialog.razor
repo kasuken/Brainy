@@ -39,7 +39,7 @@
                 <MudTextField @bind-Value="_description"
                               Label="Description"
                               Lines="4"
-                              AutoGrow="true"
+                              Sizing="InputSizing.Auto"
                               Variant="Variant.Outlined"
                               Margin="Margin.Dense" />
 
@@ -129,7 +129,7 @@
 
     private async Task SubmitAsync()
     {
-        await _form.Validate();
+        await _form.ValidateAsync();
         if (!_valid)
             return;
 

@@ -1146,7 +1146,7 @@
 
     private async Task ConfirmRestore(ArchiveItem item)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             $"Restore {item.EntityType}",
             $"Restore \"{item.Name}\"? It will return to active views.",
             yesText: "Restore",
@@ -1262,7 +1262,7 @@
 
     private async Task PurgeExpiredAsync()
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Permanently delete expired items",
             "This will permanently delete all archived items past their retention period. This cannot be undone.",
             yesText: "Delete expired items",
@@ -1589,7 +1589,7 @@
     private async Task ConfirmBulkDeleteAsync()
     {
         var count = _selectedItems.Count;
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Permanently delete selected items",
             $"Permanently delete {count} selected item{(count != 1 ? "s" : "")}? This cannot be undone.",
             yesText: "Delete permanently",
@@ -1631,7 +1631,7 @@
 
     private async Task ConfirmDeleteItemAsync(ArchiveItem item)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             $"Permanently delete {item.EntityType}",
             $"Permanently delete \"{item.Name}\"? This cannot be undone.",
             yesText: "Delete permanently",
@@ -1692,7 +1692,7 @@
     private async Task ConfirmBulkDeleteGoalsAsync()
     {
         var count = _selectedGoalIds.Count;
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Permanently delete selected goals",
             $"Permanently delete {count} selected goal{(count != 1 ? "s" : "")}? This cannot be undone.",
             yesText: "Delete permanently",
@@ -1727,7 +1727,7 @@
 
     private async Task ConfirmDeleteGoalAsync(GoalDto goal)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Permanently delete goal",
             $"Permanently delete \"{goal.Title}\"? This cannot be undone.",
             yesText: "Delete permanently",

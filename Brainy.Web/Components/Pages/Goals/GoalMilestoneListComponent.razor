@@ -411,7 +411,7 @@
 
     private async Task DeleteAsync(GoalMilestoneDto milestone)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Delete milestone",
             $"Delete \"{milestone.Title}\"? This cannot be undone.",
             yesText: "Delete",

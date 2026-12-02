@@ -362,7 +362,7 @@
             : $"Delete \"{tag.Name}\"? It will be removed from {tag.NoteCount} note{(tag.NoteCount == 1 ? "" : "s")} " +
               $"and {tag.ResourceCount} resource{(tag.ResourceCount == 1 ? "" : "s")}. Those notes and resources are not deleted.";
 
-        var box = await DialogService.ShowMessageBox(
+        var box = await DialogService.ShowMessageBoxAsync(
             "Delete tag", message, yesText: "Delete", cancelText: "Cancel");
 
         if (box == true)
@@ -378,7 +378,7 @@
         var count = UnusedCount;
         if (count == 0) return;
 
-        var box = await DialogService.ShowMessageBox(
+        var box = await DialogService.ShowMessageBoxAsync(
             "Remove unused tags",
             $"Permanently delete {count} tag{(count == 1 ? "" : "s")} with no active notes or resources? This cannot be undone.",
             yesText: "Remove", cancelText: "Cancel");

@@ -1229,7 +1229,7 @@
     {
         if (!HasUnsavedChanges) return;
 
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Unsaved Changes",
             "You have unsaved changes that will be lost. Leave anyway?",
             yesText: "Leave", cancelText: "Stay");
@@ -1409,7 +1409,7 @@
         catch (ConcurrencyConflictException)
         {
             // Keep the dialog open so the user's edits are not lost.
-            var reloadLatest = await DialogService.ShowMessageBox(
+            var reloadLatest = await DialogService.ShowMessageBoxAsync(
                 "Note changed elsewhere",
                 "This note was changed elsewhere since you opened it. Reloading the latest version will discard your unsaved edits and replace this editor with the current saved note.",
                 yesText: "Reload latest version",
@@ -1455,7 +1455,7 @@
     {
         if (HasUnsavedChanges)
         {
-            var confirmed = await DialogService.ShowMessageBox(
+            var confirmed = await DialogService.ShowMessageBoxAsync(
                 "Unsaved Changes",
                 "You have unsaved changes that will be lost. Leave anyway?",
                 yesText: "Leave", cancelText: "Stay");
@@ -1888,7 +1888,7 @@
         var detail = action.TaskItemId.HasValue
             ? "The promoted task will remain in its project."
             : "This cannot be undone.";
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Delete action",
             $"Delete \"{action.Title}\"? {detail}",
             yesText: "Delete",

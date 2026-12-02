@@ -54,7 +54,7 @@
 
     private async Task Submit()
     {
-        await _form.Validate();
+        await _form.ValidateAsync();
         if (!_valid || _targetId is not { } targetId) return;
 
         _saving = true;

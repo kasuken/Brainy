@@ -560,8 +560,8 @@
     private bool _loading = true;
     private string? _loadError;
     private HashSet<NoteDto> _selectedNotes = [];
-    private IEnumerable<ParaCategory> _selectedCategories = [];
-    private IEnumerable<NoteStatus> _selectedStatuses = [];
+    private IReadOnlyCollection<ParaCategory> _selectedCategories = [];
+    private IReadOnlyCollection<NoteStatus> _selectedStatuses = [];
     private bool _favoritesOnly;
 
     private IEnumerable<NoteDto> FavoriteNotes =>

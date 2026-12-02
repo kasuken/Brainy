@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.3.4] - 2026-12-02
+
+### Changed
+
+- **MudBlazor 9 upgrade.** Upgraded MudBlazor to 9.9 and Heron.MudCalendar to 4.0. Pulse charts, confirmation dialogs, form validation, multi-select filters, auto-growing text fields, tab panels, and the task board "Move task" menu were migrated to the new component APIs.
+- **Maintenance updates.** Updated .NET servicing packages and the `dotnet-ef` tool to 10.0.15, Microsoft.Extensions.AI to 11.0.1, the test SDK, and Playwright.
+
+---
+
 ## [8.3.3] - 2026-12-02
 
 ### Changed

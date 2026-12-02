@@ -266,7 +266,7 @@
 
     private async Task RestoreAsync(NoteRevisionDto revision)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Restore this version?",
             $"This creates a NEW revision with the content from {FormattableString.Invariant($"{revision.CreatedAtUtc:g}")} UTC. " +
             "Nothing in the note's history is deleted or overwritten.",

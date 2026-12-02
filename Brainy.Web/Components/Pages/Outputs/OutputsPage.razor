@@ -753,7 +753,7 @@
 
     private async Task ConfirmPublishAsync(OutputDto output)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Publish output",
             $"Publish \"{output.Title}\"? This will mark it as published.",
             yesText: "Publish", cancelText: "Cancel");
@@ -768,7 +768,7 @@
 
     private async Task ConfirmArchiveAsync(OutputDto output)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Archive output",
             $"Archive \"{output.Title}\"? It will be hidden from active views.",
             yesText: "Archive", cancelText: "Cancel");
@@ -783,7 +783,7 @@
 
     private async Task ConfirmRestoreAsync(OutputDto output)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Restore output",
             $"Restore \"{output.Title}\" to active outputs?",
             yesText: "Restore", cancelText: "Cancel");
@@ -798,7 +798,7 @@
 
     private async Task ConfirmDeleteAsync(OutputDto output)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Delete output",
             $"Permanently delete \"{output.Title}\"? This cannot be undone.",
             yesText: "Delete", noText: "Cancel");

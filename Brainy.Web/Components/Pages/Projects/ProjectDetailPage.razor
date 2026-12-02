@@ -160,7 +160,7 @@ else
 
     <!-- ── Tabs ──────────────────────────────────────────────────────── -->
     <MudTabs Elevation="0" Rounded="false" ApplyEffectsToContainer="true"
-             Class="pd-tabs" PanelClass="pd-panel">
+             Class="pd-tabs" TabPanelsClass="pd-panel">
 
         <!-- Tasks tab -->
         <MudTabPanel Text="Tasks" BadgeData="@(_detail.OpenTaskCount > 0 ? _detail.OpenTaskCount : (int?)null)"
@@ -1201,7 +1201,7 @@ else
 
     private async Task UnlinkNote(Guid noteId, string noteTitle)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Remove from project",
             $"Remove \"{noteTitle}\" from this project? The note will be kept but unlinked.",
             yesText: "Remove", cancelText: "Cancel");

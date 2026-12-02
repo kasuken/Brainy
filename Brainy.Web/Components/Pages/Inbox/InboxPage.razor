@@ -873,7 +873,7 @@
 
     private async Task QuickArchiveAsync(NoteDto note)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Archive Note",
             $"Archive \"{note.Title}\" without processing?",
             yesText: "Archive", cancelText: "Cancel");

@@ -249,11 +249,12 @@ else
                                                             Class="tb-action-menu"
                                                             AnchorOrigin="Origin.BottomRight"
                                                             TransformOrigin="Origin.TopRight">
-                                                       <ActivatorContent>
+                                                       <ActivatorContent Context="moveMenu">
                                                            <button type="button"
                                                                    class="tb-action"
                                                                    title="Move task"
-                                                                   aria-label="@($"Move task {task.Title}")">
+                                                                   aria-label="@($"Move task {task.Title}")"
+                                                                   @onclick="@(() => moveMenu.ToggleAsync())">
                                                                <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12" aria-hidden="true" focusable="false">
                                                                    <path fill-rule="evenodd" d="M4.646 2.146a.5.5 0 0 1 .708 0l2.5 2.5a.5.5 0 0 1-.708.708L5.5 3.707V9.5a.5.5 0 0 1-1 0V3.707L2.854 5.354a.5.5 0 1 1-.708-.708l2.5-2.5zm6 6a.5.5 0 0 1 .708 0l2.5 2.5a.5.5 0 0 1 0 .708l-2.5 2.5a.5.5 0 1 1-.708-.708l1.646-1.646H6.5a.5.5 0 0 1 0-1h5.793l-1.647-1.646a.5.5 0 0 1 0-.708z"/>
                                                                </svg>
@@ -1120,7 +1121,7 @@ else
 
     private async Task ConfirmDeleteTask(Guid taskId, string title)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Delete task",
             $"Permanently delete \"{title}\"? This cannot be undone.",
             yesText: "Delete", cancelText: "Cancel");
@@ -1192,7 +1193,7 @@ else
             return;
 
         var selectedCount = _selectedTaskIds.Count;
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Delete tasks",
             $"Permanently delete {selectedCount} selected task{(selectedCount == 1 ? string.Empty : "s")}? This cannot be undone.",
             yesText: "Delete",

@@ -749,7 +749,7 @@
 
     private async Task ConfirmArchive(Guid id, string name)
     {
-        var box = await DialogService.ShowMessageBox(
+        var box = await DialogService.ShowMessageBoxAsync(
             "Archive resource",
             $"Archive \"{name}\"? It will be hidden from active resource views.",
             yesText: "Archive",
@@ -774,7 +774,7 @@
 
     private async Task ConfirmRestore(Guid id, string name)
     {
-        var box = await DialogService.ShowMessageBox(
+        var box = await DialogService.ShowMessageBoxAsync(
             "Restore resource",
             $"Restore \"{name}\" to active resources?",
             yesText: "Restore",
@@ -799,7 +799,7 @@
 
     private async Task ConfirmDelete(ResourceDto resource)
     {
-        var box = await DialogService.ShowMessageBox(
+        var box = await DialogService.ShowMessageBoxAsync(
             "Delete resource",
             $"Permanently delete \"{resource.Name}\"? This cannot be undone.",
             yesText: "Delete",

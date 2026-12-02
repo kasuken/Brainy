@@ -1483,7 +1483,7 @@
         if (_calendarFeedBusy)
             return;
 
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Revoke calendar feed",
             "Any calendar app subscribed to this link will stop receiving updates immediately. Continue?",
             yesText: "Revoke",
@@ -1562,7 +1562,7 @@
         if (_mcpBusy)
             return;
 
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Revoke MCP token",
             $"The client using \"{tokenName}\" will lose access immediately. Continue?",
             yesText: "Revoke",

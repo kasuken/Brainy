@@ -192,7 +192,7 @@
 
     private async Task CommitAsync()
     {
-        await _form.Validate();
+        await _form.ValidateAsync();
         if (!_valid || !CanCommit || _idea is null)
             return;
 

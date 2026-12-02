@@ -661,7 +661,7 @@
 
     private async Task ConfirmArchive(IdeaDto idea)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Archive idea",
             $"Archive \"{idea.Title}\"? It will be hidden from active views.",
             yesText: "Archive", cancelText: "Cancel");
@@ -676,7 +676,7 @@
 
     private async Task ConfirmRestore(IdeaDto idea)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Restore idea",
             $"Restore \"{idea.Title}\" to active ideas?",
             yesText: "Restore", cancelText: "Cancel");
@@ -691,7 +691,7 @@
 
     private async Task ConfirmDelete(IdeaDto idea)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             "Delete idea",
             $"Permanently delete \"{idea.Title}\"? This cannot be undone.",
             yesText: "Delete", noText: "Cancel");

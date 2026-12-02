@@ -404,7 +404,7 @@
     private IReadOnlyList<TaskItemDto> _existingSubtasks = [];
     private readonly HashSet<Guid> _togglingSubtasks = [];
     private IReadOnlyList<TaskItemDto> _dependencyCandidates = [];
-    private IEnumerable<Guid> _selectedDependencyIds = [];
+    private IReadOnlyCollection<Guid> _selectedDependencyIds = [];
     private string RecurrenceSummary =>
         TaskService.GetRecurrenceSummary(_recurrenceType, _recurrenceInterval, _nextOccurrenceDate, _recurrenceEndDate);
 
@@ -531,7 +531,7 @@
         _ => status.ToString()
     };
 
-    private string FormatSelectedDependencies(List<string> selectedIds) =>
+    private string FormatSelectedDependencies(IReadOnlyList<string> selectedIds) =>
         string.Join(", ", selectedIds.Select(id =>
             Guid.TryParse(id, out var taskId)
                 ? _dependencyCandidates.FirstOrDefault(task => task.Id == taskId)?.Title ?? id
