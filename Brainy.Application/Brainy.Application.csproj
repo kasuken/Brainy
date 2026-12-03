@@ -11,7 +11,7 @@
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" />
-    <PackageReference Include="MailKit" Version="4.17.0" />
+    <PackageReference Include="MailKit" Version="5.0.0" />
     <PackageReference Include="Stripe.net" Version="52.4.2" />
     <!-- Web Push (RFC 8030/8291/VAPID) client for issue #315. Maintained by the
          web-push-libs GitHub org (the same org behind Node's `web-push`); actively
