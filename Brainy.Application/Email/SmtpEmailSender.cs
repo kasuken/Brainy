@@ -1,6 +1,7 @@
 using Brainy.Application.DTOs.Email;
 using Brainy.Application.Interfaces.Email;
 using Brainy.Application.Options;
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Logging;
