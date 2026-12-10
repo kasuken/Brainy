@@ -9,6 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(MSBuildProjectName)' != 'Brainy.Domain'">
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" PrivateAssets="all" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" PrivateAssets="all" />
   </ItemGroup>
 </Project>
